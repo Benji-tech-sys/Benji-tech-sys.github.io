@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aiden's Portfolio - Young Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-blue': '#00d4ff',
+                        'electric-purple': '#8b5cf6',
+                        'electric-pink': '#ec4899',
+                        'neon-green': '#00ff88',
+                        'dark-bg': '#0a0a0a',
+                        'card-dark': '#1a1a2e',
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 3s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        glow: {
+                            'from': { boxShadow: '0 0 20px #00d4ff' },
+                            'to': { boxShadow: '0 0 30px #00d4ff, 0 0 40px #00d4ff' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        slideUp: {
+                            'from': { opacity: '0', transform: 'translateY(30px)' },
+                            'to': { opacity: '1', transform: 'translateY(0px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(45deg, #00d4ff, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .electric-border {
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, #00d4ff, #8b5cf6, #ec4899) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: subtract;
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask-composite: subtract;
+        }
+        
+        .basketball-bg {
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(236, 72, 153, 0.2) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-dark-bg text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-white/80 dark:bg-dark-bg/80 border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-electric-blue to-electric-purple rounded-full animate-glow"></div>
+                    <span class="font-bold text-xl gradient-text">Aiden</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-electric-blue transition-colors">Home</a>
+                    <a href="#about" class="hover:text-electric-blue transition-colors">About</a>
+                    <a href="#projects" class="hover:text-electric-blue transition-colors">Projects</a>
+                    <a href="#contact" class="hover:text-electric-blue transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center basketball-bg pt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-slide-up">
+                <div class="mb-8">
+                    <div class="w-32 h-32 mx-auto mb-6 bg-gradient-to-r from-electric-blue via-electric-purple to-electric-pink rounded-full animate-float flex items-center justify-center text-6xl">
+                        🏀
+                    </div>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    Hi, I'm <span class="gradient-text">Aiden</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-600 dark:text-gray-300">
+                    13-year-old developer passionate about <span class="text-electric-blue">AI</span>, 
+                    <span class="text-electric-purple">game development</span>, and 
+                    <span class="text-electric-pink">web design</span>
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToSection('projects')" class="px-8 py-3 bg-gradient-to-r from-electric-blue to-electric-purple text-white rounded-full font-semibold hover:shadow-lg hover:shadow-electric-blue/25 transition-all duration-300 animate-glow">
+                        View My Projects
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="px-8 py-3 border-2 border-electric-blue text-electric-blue dark:text-electric-blue rounded-full font-semibold hover:bg-electric-blue hover:text-white transition-all duration-300">
+                        Get In Touch
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">About Me</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Young developer with big dreams</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold mb-4">Building the Future, One Line at a Time</h3>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                        At just 13 years old, I'm passionate about technology and creating solutions that make a difference. 
+                        I love combining my interests in basketball with cutting-edge development skills.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                        From data analysis to game development and web design, I'm constantly learning and pushing 
+                        the boundaries of what's possible in the digital world.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-gray-50 dark:bg-card-dark p-6 rounded-xl text-center electric-border">
+                        <div class="text-3xl mb-3">🎮</div>
+                        <h4 class="font-bold text-electric-blue">Game Dev</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">3D Shooter Games</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-card-dark p-6 rounded-xl text-center electric-border">
+                        <div class="text-3xl mb-3">🤖</div>
+                        <h4 class="font-bold text-electric-purple">AI &amp; Data</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Analysis &amp; ML</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-card-dark p-6 rounded-xl text-center electric-border">
+                        <div class="text-3xl mb-3">🎨</div>
+                        <h4 class="font-bold text-electric-pink">Web Design</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Modern UX/UI</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-card-dark p-6 rounded-xl text-center electric-border">
+                        <div class="text-3xl mb-3">🏀</div>
+                        <h4 class="font-bold text-neon-green">Basketball</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">My Passion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50 dark:bg-dark-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">My Projects</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Showcasing my latest work and innovations</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- PUBG-Inspired Game -->
+                <div class="bg-white dark:bg-card-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center">
+                        <div class="text-6xl">🎮</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-electric-blue">Battle Royale Game</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            A 3rd person shooter game inspired by PUBG with shrinking survival zones and competitive gameplay mechanics.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-electric-blue/10 text-electric-blue rounded-full text-sm">Game Development</span>
+                            <span class="px-3 py-1 bg-electric-purple/10 text-electric-purple rounded-full text-sm">3D Graphics</span>
+                        </div>
+                        <a href="https://poe.com/preview/KdBOesI7BWdimCDnuoVJ" target="_blank" class="inline-flex items-center text-electric-blue hover:text-electric-purple transition-colors">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- School Website Redesign -->
+                <div class="bg-white dark:bg-card-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <div class="text-6xl">🎨</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-electric-purple">VSA Website Redesign</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Modernized my school's website with a cleaner, more professional design and improved user experience.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-electric-blue/10 text-electric-blue rounded-full text-sm">Web Design</span>
+                            <span class="px-3 py-1 bg-electric-pink/10 text-electric-pink rounded-full text-sm">UX/UI</span>
+                        </div>
+                        <a href="https://poe.com/preview/NXsPXRGJ53xYisRULuf9" target="_blank" class="inline-flex items-center text-electric-blue hover:text-electric-purple transition-colors">
+                            View Project →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Titanic Data Analysis -->
+                <div class="bg-white dark:bg-card-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:transform hover:scale-105">
+                    <div class="h-48 bg-gradient-to-br from-teal-500 to-green-600 flex items-center justify-center">
+                        <div class="text-6xl">📊</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-electric-pink">Titanic Data Analysis</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Comprehensive data analysis of the Titanic dataset using machine learning techniques and statistical methods.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-electric-blue/10 text-electric-blue rounded-full text-sm">Data Science</span>
+                            <span class="px-3 py-1 bg-neon-green/10 text-neon-green rounded-full text-sm">Machine Learning</span>
+                        </div>
+                        <button class="inline-flex items-center text-electric-blue hover:text-electric-purple transition-colors">
+                            View Analysis →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Skills &amp; Technologies</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Tools and technologies I work with</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="text-center p-4 bg-gray-50 dark:bg-card-dark rounded-xl hover:shadow-lg transition-all duration-300 hover:transform hover:scale-110">
+                    <div class="text-4xl mb-2">🐍</div>
+                    <p class="font-semibold text-electric-blue">Python</p>
+                </div>
+                <div class="text-center p-4 bg-gray-50 dark:bg-card-dark rounded-xl hover:shadow-lg transition-all duration-300 hover:transform hover:scale-110">
+                    <div class="text-4xl mb-2">🌐</div>
+                    <p class="font-semibold text-electric-purple">HTML/CSS</p>
+                </div>
+                <div class="text-center p-4 bg-gray-50 dark:bg-card-dark rounded-xl hover:shadow-lg transition-all duration-300 hover:transform hover:scale-110">
+                    <div class="text-4xl mb-2">⚡</div>
+                    <p class="font-semibold text-electric-pink">JavaScript</p>
+                </div>
+                <div class="text-center p-4 bg-gray-50 dark:bg-card-dark rounded-xl hover:shadow-lg transition-all duration-300 hover:transform hover:scale-110">
+                    <div class="text-4xl mb-2">🎮</div>
+                    <p class="font-semibold text-neon-green">Game Dev</p>
+                </div>
+                <div class="text-center p-4 bg-gray-50 dark:bg-card-dark rounded-xl hover:shadow-lg transition-all duration-300 hover:transform hover:scale-110">
+                    <div class="text-4xl mb-2">🤖</div>
+                    <p class="font-semibold text-electric-blue">AI/ML</p>
+                </div>
+                <div class="text-center p-4 bg-gray-50 dark:bg-card-dark rounded-xl hover:shadow-lg transition-all duration-300 hover:transform hover:scale-110">
+                    <div class="text-4xl mb-2">📊</div>
+                    <p class="font-semibold text-electric-purple">Data Analysis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 dark:bg-dark-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Let's Connect!</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-300 mb-12">
+                Ready to collaborate on exciting projects or just want to chat about tech and basketball?
+            </p>
+            
+            <div class="bg-white dark:bg-card-dark rounded-2xl p-8 shadow-xl electric-border">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="text-left space-y-6">
+                        <h3 class="text-2xl font-bold mb-4">Get In Touch</h3>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-electric-blue to-electric-purple rounded-full flex items-center justify-center">
+                                <span class="text-white text-xl">📧</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p class="text-gray-600 dark:text-gray-400">aiden.dev@email.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-electric-purple to-electric-pink rounded-full flex items-center justify-center">
+                                <span class="text-white text-xl">💼</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Status</p>
+                                <p class="text-gray-600 dark:text-gray-400">Open to collaborations</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="mb-6">
+                            <div class="w-24 h-24 mx-auto bg-gradient-to-r from-electric-blue via-electric-purple to-electric-pink rounded-full animate-bounce-slow flex items-center justify-center text-4xl">
+                                🏀
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            "The future belongs to young minds who dare to innovate."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-900 py-8 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-6 h-6 bg-gradient-to-r from-electric-blue to-electric-purple rounded-full animate-glow"></div>
+                <span class="font-bold gradient-text">Aiden's Portfolio</span>
+            </div>
+            <p class="text-gray-600 dark:text-gray-400">
+                © 2024 Aiden. Building the future, one project at a time. 🚀
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection and handling
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const headerOffset = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Add click handlers for navigation
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1);
+                scrollToSection(sectionId);
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all project cards and skill items
+        document.querySelectorAll('.grid > div').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+
+</body></html>
